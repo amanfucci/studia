@@ -29,7 +29,17 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android platform
-        run: sdkmanager "platforms;android-37"
+        run: |
+          sdkmanager "platforms;android-37.0"
+          if [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
+            ln -s "$ANDROID_HOME/platforms/android-37.0" \
+                  "$ANDROID_HOME/platforms/android-37"
+          fi
+
+      - name: Verify Android SDK
+        run: |
+          ls -la "$ANDROID_HOME/platforms"
+          test -f "$ANDROID_HOME/platforms/android-37/android.jar"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
