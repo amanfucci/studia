@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/amanfucci/studia/releases/latest"><b>⬇ Download the latest APK</b></a>
+  <a href="https://github.com/amanfucci/studia/releases"><b>⬇ Find the fork APK</b></a>
 </p>
 
 <table>
@@ -73,7 +73,7 @@ The original clickable design prototype lives in [`mockup/studia.html`](mockup/s
 
 You need a phone running Android 8.0 or newer.
 
-1. On your phone, open the [latest release](https://github.com/amanfucci/studia/releases/latest) and download the `.apk` file under **Assets**.
+1. On your phone, open the [1.2.0 release](https://github.com/amanfucci/studia/releases) and download the `.apk` file under **Assets**.
 2. Open the downloaded file. If Android asks, allow your browser or file manager to install unknown apps.
 3. Tap **Install**.
 
