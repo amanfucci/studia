@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wanikhawar/studia/releases/latest"><b>⬇ Download the latest APK</b></a>
+  <a href="https://github.com/amanfucci/studia/releases/tag/v1.1"><b>⬇ Download the adaptive-planning APK</b></a>
 </p>
 
 <table>
@@ -48,7 +48,8 @@
 
 **Subjects and topics**
 - Subjects with an optional exam date and hours target, each holding topics marked **To do**, **In progress** or **Done**.
-- Every subject shows hours studied, topics completed, days to the exam and the **pace needed**: hours per day to finish in time at your current rate.
+- Adaptive plans balance a subject target and its topic estimates in whole minutes. Logged sessions are preserved when plans change.
+- Every subject shows time studied, topics completed, days to the exam and the daily pace needed to finish its remaining work.
 - **Upcoming exams** at the top, and a **progress timeline** of every subject against its exam, flagged *On track* or *Behind*.
 - Paste a whole syllabus to add topics in one go. Edit or delete anything.
 
@@ -72,11 +73,11 @@ The original clickable design prototype lives in [`mockup/studia.html`](mockup/s
 
 You need a phone running Android 8.0 or newer.
 
-1. On your phone, open the [latest release](https://github.com/wanikhawar/studia/releases/latest) and download the `.apk` file under **Assets**.
+1. On your phone, open the [v1.1 adaptive-planning release](https://github.com/amanfucci/studia/releases/tag/v1.1) and download the `.apk` file under **Assets**.
 2. Open the downloaded file. If Android asks, allow your browser or file manager to install unknown apps.
 3. Tap **Install**.
 
-To update, install the newer APK the same way. Your data is kept.
+Android updates require matching signing certificates. If Android rejects an update, copy your `studia.json` save outside the app before uninstalling. Then install the new APK and open that save.
 
 ## Build from source
 
