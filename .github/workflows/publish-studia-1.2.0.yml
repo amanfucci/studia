@@ -1,0 +1,43 @@
+name: Attach verified Studia 1.2.0 APK
+
+on:
+  push:
+    branches: ['release-tools/studia-v1.2.0']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach:
+    if: github.repository == 'amanfucci/studia'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: v1.2.0
+      RELEASE_ID: '468267824'
+      RELEASE_COMMIT: 40ed67bc3e63231b9284601fbacd7bcf169c0238
+      BUILD_RUN: '47189414861'
+      APK_SHA256: 450647bdbd1966dd63062ea106cf0fd4a6962c0aea29fa2d79d6dca329b90a6d
+    steps:
+      - name: Confirm exact source, CI result and draft release
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha | grep -Fx "$RELEASE_COMMIT"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" |
+            jq -e --arg sha "$RELEASE_COMMIT" '.head_sha == $sha and .conclusion == "success"'
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" |
+            jq -e --arg sha "$RELEASE_COMMIT" --arg tag "$RELEASE_TAG" '.target_commitish == $sha and .tag_name == $tag and .draft and .prerelease and (.assets | length == 0)'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47189414861'
+          name: Studia-debug
+          path: preview-apk
+      - name: Check APK digest and attach verified artifact
+        run: |
+          set -euo pipefail
+          cd preview-apk
+          echo "$APK_SHA256  app-debug.apk" | sha256sum --check
+          mv app-debug.apk Studia-1.2.0-debug.apk
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" Studia-1.2.0-debug.apk
