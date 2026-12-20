@@ -133,6 +133,10 @@ app/src/test/                unit tests: calculations, sync, data safety
 
 Built with Kotlin, Jetpack Compose and Material 3, with kotlinx.serialization for storage.
 
+## Fork credits
+
+The fork changes were co-authored by [@amanfucci](https://github.com/amanfucci).
+
 ## License
 
 Studia is released under the [MIT License](LICENSE).
