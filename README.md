@@ -13,7 +13,7 @@
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3a3532">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.4-3a3532">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-3a3532">
-  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-e4532a">
+  <img alt="AGPL v3" src="https://img.shields.io/badge/license-AGPL%20v3-e4532a">
 </p>
 
 <p align="center">
@@ -135,6 +135,6 @@ Built with Kotlin, Jetpack Compose and Material 3, with kotlinx.serialization fo
 
 ## License
 
-Studia is released under the [MIT License](LICENSE).
+This modified downstream version of Studia is licensed under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only) as of 2026-12-21. The inherited upstream source remains available under its original [MIT license and copyright notice](licenses/MIT.txt). Separately licensed components retain their own terms.
 
 The bundled [Manrope](https://github.com/googlefonts/manrope) typeface is © The Manrope Project Authors, used under the [SIL Open Font License 1.1](licenses/Manrope-OFL.txt).
